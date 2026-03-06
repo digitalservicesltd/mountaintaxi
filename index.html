@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>McLeodganj Taxi Union — Book Your Mountain Ride</title>
+  <meta name="description" content="Official McLeodganj Taxi Union portal. Book trusted taxis for Dharamshala, Kangra Airport, Triund, Bir Billing and more. Fixed union fares, experienced drivers.">
+  <meta name="keywords" content="McLeodganj taxi, Dharamshala taxi, Himachal taxi booking, McLeodganj cab, mountain taxi">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚕</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a class="nav-logo" href="#" onclick="navigateTo('home')">
+        <div class="nav-logo-icon">🚕</div>
+        <span>McLeodganj Taxi</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a class="nav-link active" data-page="home" onclick="navigateTo('home')">Home</a>
+        <a class="nav-link" data-page="booking" onclick="navigateTo('booking')">Book Taxi</a>
+        <a class="nav-link" data-page="drivers" onclick="navigateTo('drivers')">Drivers</a>
+        <a class="nav-link" data-page="routes" onclick="navigateTo('routes')">Routes & Fares</a>
+        <a class="nav-link" data-page="admin" onclick="navigateTo('admin')">Admin</a>
+      </div>
+      <a class="btn btn-primary btn-sm nav-cta" onclick="navigateTo('booking')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Book Now
+      </a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileNav()">☰</button>
+    </div>
+  </nav>
+
+  <!-- Mobile Navigation -->
+  <div class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav-close" onclick="toggleMobileNav()">✕</button>
+    <a class="nav-link active" data-page="home" onclick="navigateTo('home'); toggleMobileNav()">Home</a>
+    <a class="nav-link" data-page="booking" onclick="navigateTo('booking'); toggleMobileNav()">Book Taxi</a>
+    <a class="nav-link" data-page="drivers" onclick="navigateTo('drivers'); toggleMobileNav()">Drivers</a>
+    <a class="nav-link" data-page="routes" onclick="navigateTo('routes'); toggleMobileNav()">Routes & Fares</a>
+    <a class="nav-link" data-page="admin" onclick="navigateTo('admin'); toggleMobileNav()">Admin</a>
+  </div>
+
+  <!-- ===== HOME PAGE ===== -->
+  <div class="page active" id="page-home">
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero-bg">
+        <img src="images/hero-bg.png" alt="McLeodganj Mountains" loading="eager">
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badge">
+            🏔️ Trusted by 10,000+ Tourists
+          </div>
+          <h1 class="hero-title">
+            Your Mountain<br>
+            Ride Awaits in<br>
+            <span class="highlight">McLeodganj</span>
+          </h1>
+          <p class="hero-description">
+            Official Taxi Union portal for safe, reliable, and affordable mountain travel. Fixed fares, experienced local drivers, and service across all Himachal destinations.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" onclick="navigateTo('booking')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.5 3.5 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+              Book Your Ride
+            </a>
+            <a class="btn btn-outline btn-lg" onclick="navigateTo('routes')">
+              View Routes
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="hero-stat-value">50+</div>
+              <div class="hero-stat-label">Registered Drivers</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-value">20+</div>
+              <div class="hero-stat-label">Routes Covered</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-value">4.8★</div>
+              <div class="hero-stat-label">Tourist Rating</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Booking Card -->
+        <div class="hero-booking-card">
+          <h3 class="booking-card-title">Quick Booking</h3>
+          <p class="booking-card-subtitle">Get an instant fare estimate</p>
+          <form id="heroBookingForm" onsubmit="handleHeroBooking(event)">
+            <div class="form-group">
+              <label class="form-label">Pickup Location</label>
+              <select class="form-select" id="heroPickup" required>
+                <option value="">Select pickup</option>
+                <option value="McLeodganj">McLeodganj</option>
+                <option value="Dharamshala">Dharamshala</option>
+                <option value="Bhagsu">Bhagsu</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Destination</label>
+              <select class="form-select" id="heroDestination" required>
+                <option value="">Select destination</option>
+                <option value="Dharamshala">Dharamshala</option>
+                <option value="Kangra Airport">Kangra Airport</option>
+                <option value="Triund Base">Triund Base</option>
+                <option value="Bir Billing">Bir Billing</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Date</label>
+                <input type="date" class="form-input" id="heroDate" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Passengers</label>
+                <select class="form-select" id="heroPassengers">
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4" selected>4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                </select>
+              </div>
+            </div>
+            <div class="booking-actions">
+              <button type="submit" class="btn btn-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.5 3.5 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+                Book Now
+              </button>
+              <button type="button" class="btn btn-outline" onclick="navigateTo('routes')">
+                View Fares
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Routes -->
+    <section class="routes-section">
+      <div class="container">
+        <h2 class="section-title animate-in">Popular Routes</h2>
+        <p class="section-subtitle animate-in">Explore our most requested destinations from McLeodganj with transparent, fixed union prices</p>
+        <div class="routes-grid">
+          <!-- Route Card 1 -->
+          <div class="route-card animate-in">
+            <div class="route-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" color="#1a7a5a"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            </div>
+            <div class="route-from-to">McLeodganj → Dharamshala</div>
+            <div class="route-details">
+              <div class="route-detail">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                10 km distance
+              </div>
+              <div class="route-detail">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                ~20 minutes
+              </div>
+              <div class="route-detail">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.5 3.5 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+                Sedan
+              </div>
+            </div>
+            <div class="route-price">
+              <span class="route-price-value">₹300</span>
+              <span class="route-price-type">Fixed fare</span>
+            </div>
+          </div>
+
+          <!-- Route Card 2 -->
+          <div class="route-card animate-in">
+            <div class="route-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" color="#1a7a5a"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+            </div>
+            <div class="route-from-to">McLeodganj → Kangra Airport</div>
+            <div class="route-details">
+              <div class="route-detail">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                18 km distance
+              </div>
+              <div class="route-detail">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                ~45 minutes
+              </div>
+              <div class="route-detail">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.5 3.5 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+                Sedan / SUV
+              </div>
+            </div>
+            <div class="route-price">
+              <span class="route-price-value">₹1,200</span>
+              <span class="route-price-type">Fixed fare</span>
+            </div>
+          </div>
+
+          <!-- Route Card 3 -->
+          <div class="route-card animate-in">
+            <div class="route-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" color="#1a7a5a"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+            </div>
+            <div class="route-from-to">McLeodganj → Triund Base</div>
+            <div class="route-details">
+              <div class="route-detail">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                7 km distance
+              </div>
+              <div class="route-detail">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                ~25 minutes
+              </div>
+              <div class="route-detail">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.5 3.5 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+                SUV
+              </div>
+            </div>
+            <div class="route-price">
+              <span class="route-price-value">₹800</span>
+              <span class="route-price-type">Fixed fare</span>
+            </div>
+          </div>
+
+          <!-- Route Card 4 -->
+          <div class="route-card animate-in">
+            <div class="route-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" color="#1a7a5a"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+            </div>
+            <div class="route-from-to">McLeodganj → Bir Billing</div>
+            <div class="route-details">
+              <div class="route-detail">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                70 km distance
+              </div>
+              <div class="route-detail">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                ~3 hours
+              </div>
+              <div class="route-detail">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.5 3.5 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+                SUV
+              </div>
+            </div>
+            <div class="route-price">
+              <span class="route-price-value">₹2,500</span>
+              <span class="route-price-type">Fixed fare</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Drivers Showcase -->
+    <section class="drivers-section">
+      <div class="container">
+        <h2 class="section-title animate-in">Our Experienced Drivers</h2>
+        <p class="section-subtitle animate-in">Verified, licensed professionals who know every mountain road by heart</p>
+        <div class="drivers-grid">
+          <!-- Driver 1 -->
+          <div class="driver-card animate-in">
+            <div class="driver-card-header">
+              <img src="images/driver-rajesh.png" alt="Rajesh Kumar" class="driver-photo">
+            </div>
+            <div class="driver-card-body">
+              <h3 class="driver-name">Rajesh Kumar</h3>
+              <p class="driver-car">Swift Dzire · HP39A2456</p>
+              <div class="driver-info">
+                <div class="driver-info-row">
+                  <span class="driver-info-label">📅 Experience</span>
+                  <span class="driver-info-value">8 Years</span>
+                </div>
+                <div class="driver-info-row">
+                  <span class="driver-info-label">📞 Contact</span>
+                  <span class="driver-info-value">9876543210</span>
+                </div>
+                <div class="driver-info-row">
+                  <span class="driver-info-label">🪪 License</span>
+                  <span class="driver-info-value">HPDL12345</span>
+                </div>
+              </div>
+              <div class="driver-languages">
+                <span class="driver-language-tag">Hindi</span>
+                <span class="driver-language-tag">English</span>
+              </div>
+              <span class="badge badge-success">● Available</span>
+            </div>
+          </div>
+
+          <!-- Driver 2 -->
+          <div class="driver-card animate-in">
+            <div class="driver-card-header">
+              <img src="images/driver-suresh.png" alt="Suresh Thakur" class="driver-photo">
+            </div>
+            <div class="driver-card-body">
+              <h3 class="driver-name">Suresh Thakur</h3>
+              <p class="driver-car">Toyota Innova · HP39B1122</p>
+              <div class="driver-info">
+                <div class="driver-info-row">
+                  <span class="driver-info-label">📅 Experience</span>
+                  <span class="driver-info-value">12 Years</span>
+                </div>
+                <div class="driver-info-row">
+                  <span class="driver-info-label">📞 Contact</span>
+                  <span class="driver-info-value">9812345678</span>
+                </div>
+                <div class="driver-info-row">
+                  <span class="driver-info-label">🪪 License</span>
+                  <span class="driver-info-value">HPDL77890</span>
+                </div>
+              </div>
+              <div class="driver-languages">
+                <span class="driver-language-tag">Hindi</span>
+                <span class="driver-language-tag">English</span>
+                <span class="driver-language-tag">Punjabi</span>
+              </div>
+              <span class="badge badge-danger">● Busy</span>
+            </div>
+          </div>
+
+          <!-- Driver 3 -->
+          <div class="driver-card animate-in">
+            <div class="driver-card-header">
+              <img src="images/driver-amit.png" alt="Amit Rana" class="driver-photo">
+            </div>
+            <div class="driver-card-body">
+              <h3 class="driver-name">Amit Rana</h3>
+              <p class="driver-car">Hyundai Xcent · HP39C3344</p>
+              <div class="driver-info">
+                <div class="driver-info-row">
+                  <span class="driver-info-label">📅 Experience</span>
+                  <span class="driver-info-value">6 Years</span>
+                </div>
+                <div class="driver-info-row">
+                  <span class="driver-info-label">📞 Contact</span>
+                  <span class="driver-info-value">9823456781</span>
+                </div>
+                <div class="driver-info-row">
+                  <span class="driver-info-label">🪪 License</span>
+                  <span class="driver-info-value">HPDL45678</span>
+                </div>
+              </div>
+              <div class="driver-languages">
+                <span class="driver-language-tag">Hindi</span>
+                <span class="driver-language-tag">English</span>
+              </div>
+              <span class="badge badge-success">● Available</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Union Information -->
+    <section class="union-section">
+      <div class="container">
+        <h2 class="section-title animate-in">McLeodganj Taxi Union</h2>
+        <p class="section-subtitle animate-in">Your trusted transportation partner in the Himalayas since decades</p>
+        <div class="union-grid">
+          <div class="union-info-card animate-in">
+            <h3 class="union-info-title">📍 Union Office</h3>
+            <div class="union-detail">
+              <div class="union-detail-icon">🏢</div>
+              <div class="union-detail-text">
+                <h4>Address</h4>
+                <p>Main Taxi Stand, McLeodganj, Dharamshala, Himachal Pradesh</p>
+              </div>
+            </div>
+            <div class="union-detail">
+              <div class="union-detail-icon">📞</div>
+              <div class="union-detail-text">
+                <h4>Contact</h4>
+                <p>+91 9800000000</p>
+              </div>
+            </div>
+            <div class="union-detail">
+              <div class="union-detail-icon">🚨</div>
+              <div class="union-detail-text">
+                <h4>Emergency</h4>
+                <p>+91 9811111111</p>
+              </div>
+            </div>
+            <div class="union-detail">
+              <div class="union-detail-icon">🕐</div>
+              <div class="union-detail-text">
+                <h4>Operating Hours</h4>
+                <p>6:00 AM - 10:00 PM</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="union-rules-card animate-in">
+            <h3 class="union-rules-title">📋 Union Guidelines</h3>
+            <div class="rule-item">
+              <div class="rule-icon">✓</div>
+              <div class="rule-text">All taxis operate under union guidelines ensuring passenger safety and comfort</div>
+            </div>
+            <div class="rule-item">
+              <div class="rule-icon">✓</div>
+              <div class="rule-text">Fare is fixed according to union price list — no overcharging, no haggling</div>
+            </div>
+            <div class="rule-item">
+              <div class="rule-icon">✓</div>
+              <div class="rule-text">Drivers must maintain professional behavior with tourists and local passengers</div>
+            </div>
+            <div class="rule-item">
+              <div class="rule-icon">✓</div>
+              <div class="rule-text">All vehicles undergo regular safety inspections and maintenance checks</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+      <div class="container">
+        <h2 class="section-title animate-in">Get In Touch</h2>
+        <p class="section-subtitle animate-in">Need help with your travel plans? We're here for you</p>
+        <div class="contact-grid">
+          <div class="contact-card animate-in">
+            <div class="contact-card-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a7a5a" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <h3 class="contact-card-title">Call Us</h3>
+            <p class="contact-card-text">+91 9800000000<br>Available 6 AM - 10 PM</p>
+          </div>
+          <div class="contact-card animate-in">
+            <div class="contact-card-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a7a5a" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <h3 class="contact-card-title">Visit Us</h3>
+            <p class="contact-card-text">Main Taxi Stand<br>McLeodganj, Dharamshala</p>
+          </div>
+          <div class="contact-card animate-in">
+            <div class="contact-card-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a7a5a" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            </div>
+            <h3 class="contact-card-title">Emergency</h3>
+            <p class="contact-card-text">+91 9811111111<br>24/7 Emergency Support</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== BOOKING PAGE ===== -->
+  <div class="page" id="page-booking">
+    <div class="page-header">
+      <h1 class="page-header-title">Book Your Taxi</h1>
+      <p class="page-header-subtitle">Fill in your travel details and get moving</p>
+    </div>
+    <section class="booking-page">
+      <div class="booking-container">
+        <div class="booking-form-card page-form">
+          <h3 class="booking-form-title">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.5 3.5 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+            Trip Details
+          </h3>
+          <form id="bookingPageForm" onsubmit="handleBooking(event)">
+            <div class="form-group">
+              <label class="form-label">Pickup Location</label>
+              <select class="form-select" id="bookPickup" required>
+                <option value="">Choose pickup point</option>
+                <option value="McLeodganj">McLeodganj</option>
+                <option value="Dharamshala">Dharamshala</option>
+                <option value="Bhagsu">Bhagsu</option>
+                <option value="Naddi">Naddi</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Destination</label>
+              <select class="form-select" id="bookDestination" required>
+                <option value="">Choose destination</option>
+                <option value="Dharamshala">Dharamshala</option>
+                <option value="Kangra Airport">Kangra Airport</option>
+                <option value="Triund Base">Triund Base</option>
+                <option value="Bir Billing">Bir Billing</option>
+                <option value="Palampur">Palampur</option>
+                <option value="Dalhousie">Dalhousie</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Travel Date</label>
+                <input type="date" class="form-input" id="bookDate" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Pickup Time</label>
+                <input type="time" class="form-input" id="bookTime" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Passengers</label>
+                <select class="form-select" id="bookPassengers">
+                  <option value="1">1 Passenger</option>
+                  <option value="2">2 Passengers</option>
+                  <option value="3">3 Passengers</option>
+                  <option value="4" selected>4 Passengers</option>
+                  <option value="5">5 Passengers</option>
+                  <option value="6">6 Passengers</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" class="form-input" id="bookPhone" placeholder="+91 9XXXXXXXXX" pattern="[0-9]{10}" required>
+              </div>
+            </div>
+            <div class="booking-actions">
+              <button type="button" class="btn btn-secondary" onclick="checkFare()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                Check Fare
+              </button>
+              <button type="submit" class="btn btn-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.5 3.5 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+                Book Taxi
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="booking-sidebar">
+          <!-- Fare Card (shown when Check Fare is clicked) -->
+          <div class="fare-card" id="fareCard">
+            <h4 class="fare-card-title">💰 Fare Estimate</h4>
+            <div id="fareDetails"></div>
+          </div>
+
+          <!-- Info Card -->
+          <div class="info-card">
+            <h4 class="info-card-title">ℹ️ Good to Know</h4>
+            <div class="info-card-item">✅ Fixed union fares — no surge pricing</div>
+            <div class="info-card-item">🛡️ All drivers are union verified</div>
+            <div class="info-card-item">📞 24/7 emergency helpline available</div>
+            <div class="info-card-item">🧳 Extra luggage may incur charges</div>
+            <div class="info-card-item">❄️ AC available in all vehicles</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== DRIVERS PAGE ===== -->
+  <div class="page" id="page-drivers">
+    <div class="page-header">
+      <h1 class="page-header-title">Our Drivers</h1>
+      <p class="page-header-subtitle">Meet our experienced, verified, and friendly drivers</p>
+    </div>
+    <section class="drivers-page">
+      <div class="drivers-grid">
+        <!-- Driver 1 -->
+        <div class="driver-card animate-in">
+          <div class="driver-card-header">
+            <img src="images/driver-rajesh.png" alt="Rajesh Kumar" class="driver-photo">
+          </div>
+          <div class="driver-card-body">
+            <h3 class="driver-name">Rajesh Kumar</h3>
+            <p class="driver-car">Swift Dzire · HP39A2456</p>
+            <div class="driver-info">
+              <div class="driver-info-row">
+                <span class="driver-info-label">📅 Experience</span>
+                <span class="driver-info-value">8 Years</span>
+              </div>
+              <div class="driver-info-row">
+                <span class="driver-info-label">📞 Contact</span>
+                <span class="driver-info-value">9876543210</span>
+              </div>
+              <div class="driver-info-row">
+                <span class="driver-info-label">🪪 License</span>
+                <span class="driver-info-value">HPDL12345</span>
+              </div>
+              <div class="driver-info-row">
+                <span class="driver-info-label">💺 Seats</span>
+                <span class="driver-info-value">4 (AC)</span>
+              </div>
+            </div>
+            <div class="driver-languages">
+              <span class="driver-language-tag">Hindi</span>
+              <span class="driver-language-tag">English</span>
+            </div>
+            <div class="driver-actions">
+              <span class="badge badge-success">● Available</span>
+              <a class="btn btn-primary btn-sm" onclick="navigateTo('booking')">Book Now</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Driver 2 -->
+        <div class="driver-card animate-in">
+          <div class="driver-card-header">
+            <img src="images/driver-suresh.png" alt="Suresh Thakur" class="driver-photo">
+          </div>
+          <div class="driver-card-body">
+            <h3 class="driver-name">Suresh Thakur</h3>
+            <p class="driver-car">Toyota Innova · HP39B1122</p>
+            <div class="driver-info">
+              <div class="driver-info-row">
+                <span class="driver-info-label">📅 Experience</span>
+                <span class="driver-info-value">12 Years</span>
+              </div>
+              <div class="driver-info-row">
+                <span class="driver-info-label">📞 Contact</span>
+                <span class="driver-info-value">9812345678</span>
+              </div>
+              <div class="driver-info-row">
+                <span class="driver-info-label">🪪 License</span>
+                <span class="driver-info-value">HPDL77890</span>
+              </div>
+              <div class="driver-info-row">
+                <span class="driver-info-label">💺 Seats</span>
+                <span class="driver-info-value">6 (AC)</span>
+              </div>
+            </div>
+            <div class="driver-languages">
+              <span class="driver-language-tag">Hindi</span>
+              <span class="driver-language-tag">English</span>
+              <span class="driver-language-tag">Punjabi</span>
+            </div>
+            <div class="driver-actions">
+              <span class="badge badge-danger">● Busy</span>
+              <a class="btn btn-secondary btn-sm" style="opacity:0.5;pointer-events:none">Unavailable</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Driver 3 -->
+        <div class="driver-card animate-in">
+          <div class="driver-card-header">
+            <img src="images/driver-amit.png" alt="Amit Rana" class="driver-photo">
+          </div>
+          <div class="driver-card-body">
+            <h3 class="driver-name">Amit Rana</h3>
+            <p class="driver-car">Hyundai Xcent · HP39C3344</p>
+            <div class="driver-info">
+              <div class="driver-info-row">
+                <span class="driver-info-label">📅 Experience</span>
+                <span class="driver-info-value">6 Years</span>
+              </div>
+              <div class="driver-info-row">
+                <span class="driver-info-label">📞 Contact</span>
+                <span class="driver-info-value">9823456781</span>
+              </div>
+              <div class="driver-info-row">
+                <span class="driver-info-label">🪪 License</span>
+                <span class="driver-info-value">HPDL45678</span>
+              </div>
+              <div class="driver-info-row">
+                <span class="driver-info-label">💺 Seats</span>
+                <span class="driver-info-value">4 (AC)</span>
+              </div>
+            </div>
+            <div class="driver-languages">
+              <span class="driver-language-tag">Hindi</span>
+              <span class="driver-language-tag">English</span>
+            </div>
+            <div class="driver-actions">
+              <span class="badge badge-success">● Available</span>
+              <a class="btn btn-primary btn-sm" onclick="navigateTo('booking')">Book Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== ROUTES & FARES PAGE ===== -->
+  <div class="page" id="page-routes">
+    <div class="page-header">
+      <h1 class="page-header-title">Routes & Fares</h1>
+      <p class="page-header-subtitle">Transparent, fixed pricing for all popular destinations</p>
+    </div>
+    <section class="routes-page">
+      <div class="routes-table-wrapper animate-in">
+        <table class="routes-table">
+          <thead>
+            <tr>
+              <th>Pickup</th>
+              <th>Destination</th>
+              <th>Distance</th>
+              <th>Est. Time</th>
+              <th>Vehicle Type</th>
+              <th>Fare</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>McLeodganj</td>
+              <td><strong>Dharamshala</strong></td>
+              <td>10 km</td>
+              <td>20 min</td>
+              <td><span class="table-vehicle-type">Sedan</span></td>
+              <td class="table-price">₹300</td>
+              <td><a class="btn btn-primary btn-sm" onclick="navigateTo('booking')">Book</a></td>
+            </tr>
+            <tr>
+              <td>McLeodganj</td>
+              <td><strong>Kangra Airport</strong></td>
+              <td>18 km</td>
+              <td>45 min</td>
+              <td><span class="table-vehicle-type">Sedan / SUV</span></td>
+              <td class="table-price">₹1,200</td>
+              <td><a class="btn btn-primary btn-sm" onclick="navigateTo('booking')">Book</a></td>
+            </tr>
+            <tr>
+              <td>McLeodganj</td>
+              <td><strong>Triund Base</strong></td>
+              <td>7 km</td>
+              <td>25 min</td>
+              <td><span class="table-vehicle-type">SUV</span></td>
+              <td class="table-price">₹800</td>
+              <td><a class="btn btn-primary btn-sm" onclick="navigateTo('booking')">Book</a></td>
+            </tr>
+            <tr>
+              <td>McLeodganj</td>
+              <td><strong>Bir Billing</strong></td>
+              <td>70 km</td>
+              <td>3 hours</td>
+              <td><span class="table-vehicle-type">SUV</span></td>
+              <td class="table-price">₹2,500</td>
+              <td><a class="btn btn-primary btn-sm" onclick="navigateTo('booking')">Book</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== ADMIN DASHBOARD PAGE ===== -->
+  <div class="page" id="page-admin">
+    <div class="page-header">
+      <h1 class="page-header-title">Admin Dashboard</h1>
+      <p class="page-header-subtitle">Union management overview</p>
+    </div>
+    <section class="admin-page">
+      <div class="container">
+        <!-- Stats Row -->
+        <div class="dashboard-stats">
+          <div class="stat-card animate-in">
+            <div class="stat-card-header">
+              <div class="stat-card-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <span class="stat-card-trend trend-up">↑ 12%</span>
+            </div>
+            <div class="stat-card-value" data-count="3">3</div>
+            <div class="stat-card-label">Total Drivers</div>
+          </div>
+
+          <div class="stat-card animate-in">
+            <div class="stat-card-header">
+              <div class="stat-card-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.5 3.5 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+              </div>
+              <span class="stat-card-trend trend-up">↑ 5%</span>
+            </div>
+            <div class="stat-card-value" data-count="2">2</div>
+            <div class="stat-card-label">Total Vehicles</div>
+          </div>
+
+          <div class="stat-card animate-in">
+            <div class="stat-card-header">
+              <div class="stat-card-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+              </div>
+              <span class="stat-card-trend trend-up">↑ 18%</span>
+            </div>
+            <div class="stat-card-value" data-count="2">2</div>
+            <div class="stat-card-label">Today's Bookings</div>
+          </div>
+
+          <div class="stat-card animate-in">
+            <div class="stat-card-header">
+              <div class="stat-card-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+              <span class="stat-card-trend trend-up">↑ 24%</span>
+            </div>
+            <div class="stat-card-value">₹1,500</div>
+            <div class="stat-card-label">Today's Revenue</div>
+          </div>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+          <!-- Recent Bookings -->
+          <div class="dashboard-card animate-in">
+            <div class="dashboard-card-header">
+              <h3 class="dashboard-card-title">📋 Recent Bookings</h3>
+              <span class="badge badge-primary">2 bookings</span>
+            </div>
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Customer</th>
+                  <th>Route</th>
+                  <th>Date</th>
+                  <th>Driver</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>BK001</strong></td>
+                  <td>John Smith</td>
+                  <td>McLeodganj → Dharamshala</td>
+                  <td>Mar 10, 2026</td>
+                  <td>Rajesh Kumar</td>
+                  <td><span class="status-badge status-completed">✓ Completed</span></td>
+                </tr>
+                <tr>
+                  <td><strong>BK002</strong></td>
+                  <td>Emma Wilson</td>
+                  <td>McLeodganj → Kangra Airport</td>
+                  <td>Mar 11, 2026</td>
+                  <td>Suresh Thakur</td>
+                  <td><span class="status-badge status-confirmed">● Confirmed</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Driver Status -->
+          <div class="dashboard-card animate-in">
+            <div class="dashboard-card-header">
+              <h3 class="dashboard-card-title">🚗 Driver Status</h3>
+              <span class="badge badge-primary">3 drivers</span>
+            </div>
+            <div class="driver-quick-item">
+              <img src="images/driver-rajesh.png" alt="Rajesh Kumar" class="driver-quick-avatar">
+              <div class="driver-quick-info">
+                <div class="driver-quick-name">Rajesh Kumar</div>
+                <div class="driver-quick-car">Swift Dzire · HP39A2456</div>
+              </div>
+              <span class="status-badge status-available">Available</span>
+            </div>
+            <div class="driver-quick-item">
+              <img src="images/driver-suresh.png" alt="Suresh Thakur" class="driver-quick-avatar">
+              <div class="driver-quick-info">
+                <div class="driver-quick-name">Suresh Thakur</div>
+                <div class="driver-quick-car">Toyota Innova · HP39B1122</div>
+              </div>
+              <span class="status-badge status-busy">Busy</span>
+            </div>
+            <div class="driver-quick-item">
+              <img src="images/driver-amit.png" alt="Amit Rana" class="driver-quick-avatar">
+              <div class="driver-quick-info">
+                <div class="driver-quick-name">Amit Rana</div>
+                <div class="driver-quick-car">Hyundai Xcent · HP39C3344</div>
+              </div>
+              <span class="status-badge status-available">Available</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <div class="nav-logo-icon">🚕</div>
+            <span class="footer-brand-text">McLeodganj Taxi Union</span>
+          </div>
+          <p class="footer-description">
+            Official taxi union portal for McLeodganj, Dharamshala. We provide safe, reliable, and affordable taxi services across Himachal Pradesh with experienced drivers and fixed union fares.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#" onclick="navigateTo('home')">Home</a></li>
+            <li><a href="#" onclick="navigateTo('booking')">Book Taxi</a></li>
+            <li><a href="#" onclick="navigateTo('drivers')">Our Drivers</a></li>
+            <li><a href="#" onclick="navigateTo('routes')">Routes & Fares</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Popular Routes</h4>
+          <ul class="footer-links">
+            <li><a href="#">McLeodganj → Dharamshala</a></li>
+            <li><a href="#">McLeodganj → Kangra Airport</a></li>
+            <li><a href="#">McLeodganj → Triund Base</a></li>
+            <li><a href="#">McLeodganj → Bir Billing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Contact</h4>
+          <ul class="footer-links">
+            <li><a href="tel:+919800000000">📞 +91 9800000000</a></li>
+            <li><a href="tel:+919811111111">🚨 +91 9811111111</a></li>
+            <li><a href="#">🕐 6:00 AM - 10:00 PM</a></li>
+            <li><a href="#">📍 McLeodganj, HP</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 McLeodganj Taxi Union. All Rights Reserved.</p>
+        <p>Built for safe mountain travel 🏔️</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== MODAL ===== -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="modal-content">
+      <div class="modal-icon">✓</div>
+      <h3 class="modal-title">Booking Confirmed!</h3>
+      <p class="modal-text" id="modalText">Your taxi has been booked successfully. A driver will be assigned shortly.</p>
+      <button class="btn btn-primary" onclick="closeModal()">Got it!</button>
+    </div>
+  </div>
+
+  <!-- ===== TOAST ===== -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script src="app.js"></script>
+</body>
+</html>
